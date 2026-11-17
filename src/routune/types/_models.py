@@ -42,14 +42,25 @@ class Dimensions(BaseModel):
 
 class OrderAmounts(BaseModel):
     currency: str = Field(..., examples=["usd"])
-    base: float
+    base: int
     """
-    Minor units (cents).
+    Base price of the delivery.
     """
-    fuel_surcharge: float
-    accessorials: float
-    tax: float
-    total: float
+    fuel_surcharge: int
+    accessorials: int
+    """
+    Accessorial charges (extra services).
+    """
+    other_charges: int
+    """
+    Every other price line (distance, weight, …) minus discounts. Can be negative.
+    """
+    subtotal: int
+    """
+    Total before tax.
+    """
+    tax: int
+    total: int
 
 
 class OrderLeg(BaseModel):
@@ -70,6 +81,9 @@ class Order(BaseModel):
         "created", "in_progress", "delivered", "returned", "cancelled", "on_hold"
     ] | str
     sub_status: str | None = None
+    """
+    Dispatch detail while the order is open (e.g. unassigned, assigned, en_route). Null once it is delivered, returned or cancelled.
+    """
     customer_id: str | None = None
     price_set_id: str | None = None
     reference_number: str | None = None

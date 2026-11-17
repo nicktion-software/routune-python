@@ -985,20 +985,29 @@
             "example": "usd"
           },
           "base": {
-            "type": "number",
-            "description": "Minor units (cents)."
+            "type": "integer",
+            "description": "Base price of the delivery."
           },
           "fuel_surcharge": {
-            "type": "number"
+            "type": "integer"
           },
           "accessorials": {
-            "type": "number"
+            "type": "integer",
+            "description": "Accessorial charges (extra services)."
+          },
+          "other_charges": {
+            "type": "integer",
+            "description": "Every other price line (distance, weight, …) minus discounts. Can be negative."
+          },
+          "subtotal": {
+            "type": "integer",
+            "description": "Total before tax."
           },
           "tax": {
-            "type": "number"
+            "type": "integer"
           },
           "total": {
-            "type": "number"
+            "type": "integer"
           }
         },
         "required": [
@@ -1006,6 +1015,8 @@
           "base",
           "fuel_surcharge",
           "accessorials",
+          "other_charges",
+          "subtotal",
           "tax",
           "total"
         ]
@@ -1086,7 +1097,8 @@
           },
           "sub_status": {
             "type": "string",
-            "nullable": true
+            "nullable": true,
+            "description": "Dispatch detail while the order is open (e.g. unassigned, assigned, en_route). Null once it is delivered, returned or cancelled."
           },
           "customer_id": {
             "type": "string",
