@@ -2,7 +2,7 @@
 
     python scripts/generate.py           write src/routune/types/_models.py and _params.py
     python scripts/generate.py --check   fail if the committed files are out of date (CI)
-    python scripts/generate.py --from ../DMS_APP/openapi/routune-public.v1.json
+    python scripts/generate.py --from ../routune-api/openapi/routune-public.v1.json
 
 Response models are pydantic (extra fields kept, enum values widened to ``Literal[...] | str``
 so a newer API value never breaks an older library; ids are plain strings). Request params are
