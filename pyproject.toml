@@ -31,7 +31,7 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://routune.com/developers"
+Homepage = "https://developers.routune.com"
 Repository = "https://github.com/nicktion-software/routune-python"
 Changelog = "https://github.com/nicktion-software/routune-python/blob/main/CHANGELOG.md"
 
